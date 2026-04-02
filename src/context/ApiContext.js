@@ -1,14 +1,12 @@
-import React, { createContext, useState, useContext } from 'react';
-
+ import React, { createContext, useState, useContext } from 'react';
 
 const ApiContext = createContext();
-
 
 export const ApiProvider = ({ children }) => {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedUser, setSelectedUser] = useState(null);
   const [favorites, setFavorites] = useState([]);
-
+    
 
   const addToFavorites = (user) => {
     setFavorites((prev) => [...prev, user]);
@@ -41,5 +39,10 @@ export const useApi = () => {
     throw new Error("useApi must be used within an ApiProvider");
   }
   return context;
-};
+};       
+
+
+
+
+
 
